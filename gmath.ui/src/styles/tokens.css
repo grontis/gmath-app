@@ -1,0 +1,32 @@
+:root {
+  /* Colors */
+  --color-primary: #2563eb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f8fafc;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-correct: #16a34a;
+  --color-incorrect: #dc2626;
+  --color-warning: #d97706;
+
+  /* Spacing (4px base scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Typography */
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-family-base: system-ui, sans-serif;
+  --font-family-mono: ui-monospace, monospace;
+  --line-height-base: 1.6;
+  --line-height-tight: 1.3;
+}

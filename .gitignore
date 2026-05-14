@@ -1,0 +1,50 @@
+# Go build outputs
+gmath.api/bin/
+gmath.api/gmath-api
+
+# Node / Angular
+gmath.ui/node_modules/
+gmath.ui/dist/
+gmath.ui/.angular/
+gmath.ui/npm-debug.log*
+gmath.ui/yarn-error.log*
+gmath.ui/yarn-debug.log*
+gmath.ui/pnpm-debug.log*
+
+# Lambda build artifacts
+grader-fast/*.zip
+grader-fast/package/
+transcriber-image/*.zip
+transcriber-image/package/
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+**/.venv/
+**/venv/
+**/*.egg-info/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Agent workspace
+.agentwork/

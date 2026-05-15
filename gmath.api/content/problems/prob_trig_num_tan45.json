@@ -1,0 +1,22 @@
+{
+  "id": "prob_trig_num_tan45",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "tangent", "special-angles", "numeric"] },
+  "prompt": [
+    { "type": "prose", "markdown": "What is **tan(45°)**? Give your answer as a decimal." }
+  ],
+  "answer": {
+    "type": "numeric",
+    "expected": 1.0,
+    "tolerance": { "kind": "absolute", "value": 0.01 }
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "In a 45-45-90 triangle, the opposite and adjacent sides are equal." }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "math", "latex": "\\tan(45°) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{1}{1} = 1", "display": "block" }
+    ]
+  }
+}

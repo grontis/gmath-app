@@ -1,0 +1,23 @@
+{
+  "id": "prob_trig_sym_hyp",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 2, "tags": ["trigonometry", "symbolic", "rearrangement"] },
+  "prompt": [
+    { "type": "prose", "markdown": "Given that sin(θ) = o / hyp, express the **hypotenuse** in terms of the opposite side **o** and angle **theta**." }
+  ],
+  "answer": {
+    "type": "symbolic",
+    "expected": "o/sin(theta)",
+    "variables": ["o", "theta"],
+    "tolerance": { "kind": "symbolic_equivalence" }
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "Rearrange sin(θ) = o/h to solve for h." }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "math", "latex": "h = \\frac{o}{\\sin\\theta}", "display": "block" }
+    ]
+  }
+}

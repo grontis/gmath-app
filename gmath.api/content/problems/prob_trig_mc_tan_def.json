@@ -1,0 +1,28 @@
+{
+  "id": "prob_trig_mc_tan_def",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "tangent", "multiple-choice"] },
+  "prompt": [
+    { "type": "prose", "markdown": "In a right triangle, which ratio defines **tan(θ)**?" }
+  ],
+  "answer": {
+    "type": "multipleChoice",
+    "choices": [
+      { "id": "mc_tan_opp_adj", "text": "opposite / adjacent" },
+      { "id": "mc_tan_adj_opp", "text": "adjacent / opposite" },
+      { "id": "mc_tan_opp_hyp", "text": "opposite / hypotenuse" },
+      { "id": "mc_tan_adj_hyp", "text": "adjacent / hypotenuse" }
+    ],
+    "correctIds": ["mc_tan_opp_adj"]
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "Use **TOA**: Tangent = Opposite / Adjacent." }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "prose", "markdown": "By SOH-CAH-TOA, **tangent** is the ratio of the **opposite** side to the **adjacent** side." },
+      { "type": "math", "latex": "\\tan\\theta = \\frac{\\text{opposite}}{\\text{adjacent}}", "display": "block" }
+    ]
+  }
+}

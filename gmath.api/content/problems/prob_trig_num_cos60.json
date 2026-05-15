@@ -1,0 +1,22 @@
+{
+  "id": "prob_trig_num_cos60",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "cosine", "special-angles", "numeric"] },
+  "prompt": [
+    { "type": "prose", "markdown": "What is **cos(60°)**? Give your answer as a decimal." }
+  ],
+  "answer": {
+    "type": "numeric",
+    "expected": 0.5,
+    "tolerance": { "kind": "absolute", "value": 0.01 }
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "cos(60°) = sin(30°) — complementary angles are symmetric." }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "math", "latex": "\\cos(60°) = \\frac{1}{2} = 0.5", "display": "block" }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "prob_trig_mc_sine_def",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "sine", "multiple-choice"] },
+  "prompt": [
+    { "type": "prose", "markdown": "In a right triangle, which ratio defines **sin(θ)**?" }
+  ],
+  "answer": {
+    "type": "multipleChoice",
+    "choices": [
+      { "id": "mc_sin_opp_hyp", "text": "opposite / hypotenuse" },
+      { "id": "mc_sin_adj_hyp", "text": "adjacent / hypotenuse" },
+      { "id": "mc_sin_opp_adj", "text": "opposite / adjacent" },
+      { "id": "mc_sin_hyp_opp", "text": "hypotenuse / opposite" }
+    ],
+    "correctIds": ["mc_sin_opp_hyp"]
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "Use **SOH**: Sine = Opposite / Hypotenuse." }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "prose", "markdown": "By SOH-CAH-TOA, **sine** is the ratio of the **opposite** side to the **hypotenuse**." },
+      { "type": "math", "latex": "\\sin\\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}", "display": "block" }
+    ]
+  }
+}

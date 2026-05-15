@@ -1,0 +1,24 @@
+{
+  "id": "prob_trig_sym_identity",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 2, "tags": ["trigonometry", "identity", "symbolic"] },
+  "prompt": [
+    { "type": "prose", "markdown": "Simplify:" },
+    { "type": "math", "latex": "\\sin^2(x) + \\cos^2(x)", "display": "block" }
+  ],
+  "answer": {
+    "type": "symbolic",
+    "expected": "1",
+    "variables": ["x"],
+    "tolerance": { "kind": "symbolic_equivalence" }
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "This is the **Pythagorean identity** — a fundamental result in trigonometry." }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "math", "latex": "\\sin^2(x) + \\cos^2(x) = 1", "display": "block" }
+    ]
+  }
+}

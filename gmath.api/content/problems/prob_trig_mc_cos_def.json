@@ -1,0 +1,28 @@
+{
+  "id": "prob_trig_mc_cos_def",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "cosine", "multiple-choice"] },
+  "prompt": [
+    { "type": "prose", "markdown": "In a right triangle, which ratio defines **cos(θ)**?" }
+  ],
+  "answer": {
+    "type": "multipleChoice",
+    "choices": [
+      { "id": "mc_cos_adj_hyp", "text": "adjacent / hypotenuse" },
+      { "id": "mc_cos_opp_hyp", "text": "opposite / hypotenuse" },
+      { "id": "mc_cos_opp_adj", "text": "opposite / adjacent" },
+      { "id": "mc_cos_hyp_adj", "text": "hypotenuse / adjacent" }
+    ],
+    "correctIds": ["mc_cos_adj_hyp"]
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "Use **CAH**: Cosine = Adjacent / Hypotenuse." }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "prose", "markdown": "By SOH-CAH-TOA, **cosine** is the ratio of the **adjacent** side to the **hypotenuse**." },
+      { "type": "math", "latex": "\\cos\\theta = \\frac{\\text{adjacent}}{\\text{hypotenuse}}", "display": "block" }
+    ]
+  }
+}

@@ -10,9 +10,12 @@ type Config struct {
 	ProgressTable    string
 	S3Bucket         string
 	SQSQueueURL      string
-	GraderLambdaName string
-	InternalSecret   string
+	GraderLambdaName  string
+	PythonBin         string
+	GraderHandlerPath string
+	InternalSecret    string
 	AllowedOrigin    string
+	ContentDir       string
 }
 
 func Load() Config {
@@ -24,9 +27,12 @@ func Load() Config {
 		ProgressTable:    envOrDefault("PROGRESS_TABLE", "Progress"),
 		S3Bucket:         os.Getenv("S3_BUCKET"),
 		SQSQueueURL:      os.Getenv("SQS_QUEUE_URL"),
-		GraderLambdaName: os.Getenv("GRADER_LAMBDA_NAME"),
-		InternalSecret:   os.Getenv("INTERNAL_SECRET"),
+		GraderLambdaName:  os.Getenv("GRADER_LAMBDA_NAME"),
+		PythonBin:         envOrDefault("PYTHON_BIN", "python3"),
+		GraderHandlerPath: envOrDefault("GRADER_HANDLER_PATH", "../grader-fast/handler.py"),
+		InternalSecret:    os.Getenv("INTERNAL_SECRET"),
 		AllowedOrigin:    envOrDefault("ALLOWED_ORIGIN", "http://localhost:4200"),
+		ContentDir:       envOrDefault("CONTENT_DIR", "content"),
 	}
 }
 

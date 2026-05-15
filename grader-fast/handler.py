@@ -144,3 +144,10 @@ def handler(event: dict, context) -> dict:
 
     except Exception as exc:
         return _error_result(submission_id, str(exc), elapsed_ms())
+
+
+if __name__ == '__main__':
+    import sys
+    event = json.load(sys.stdin)
+    result = handler(event, None)
+    print(json.dumps(result))

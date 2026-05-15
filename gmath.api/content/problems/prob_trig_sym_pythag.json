@@ -1,0 +1,24 @@
+{
+  "id": "prob_trig_sym_pythag",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "pythagorean-theorem", "symbolic"] },
+  "prompt": [
+    { "type": "prose", "markdown": "In a right triangle with legs **a = 3** and **b = 4**, find the hypotenuse **c**. Express your answer as a number." }
+  ],
+  "answer": {
+    "type": "symbolic",
+    "expected": "5",
+    "variables": [],
+    "tolerance": { "kind": "symbolic_equivalence" }
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "Use the Pythagorean theorem: c² = a² + b²" }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "math", "latex": "c^2 = 3^2 + 4^2 = 9 + 16 = 25", "display": "block" },
+      { "type": "math", "latex": "c = \\sqrt{25} = 5", "display": "block" }
+    ]
+  }
+}

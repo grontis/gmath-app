@@ -1,0 +1,26 @@
+{
+  "id": "prob_trig_num_sin30",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "sine", "special-angles", "numeric"] },
+  "prompt": [
+    { "type": "prose", "markdown": "What is **sin(30°)**? Give your answer as a decimal." }
+  ],
+  "answer": {
+    "type": "numeric",
+    "expected": 0.5,
+    "tolerance": { "kind": "absolute", "value": 0.01 }
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "Think of the **30-60-90 triangle**." }] },
+    { "level": 2, "blocks": [
+      { "type": "prose", "markdown": "In a 30-60-90 triangle with hypotenuse 2, the side opposite 30° has length 1." },
+      { "type": "math", "latex": "\\sin(30°) = \\frac{1}{2} = 0.5", "display": "block" }
+    ]}
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "math", "latex": "\\sin(30°) = \\frac{1}{2} = 0.5", "display": "block" }
+    ]
+  }
+}

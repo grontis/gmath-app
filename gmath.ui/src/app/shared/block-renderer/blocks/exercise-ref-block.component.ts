@@ -1,4 +1,4 @@
-import { Component, computed, inject, Input, OnInit } from '@angular/core';
+import { Component, computed, inject, Input, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ExerciseRefBlock } from '../../models/block.model';
 import { BlockRendererComponent } from '../block-renderer.component';
@@ -12,7 +12,7 @@ import { ProblemsStore } from '../../stores/problems.store';
   selector: 'app-exercise-ref-block',
   imports: [RouterLink, BlockRendererComponent],
   template: `
-    @if (loading()) {
+    @if (initializing() || loading()) {
       <div class="exercise-ref-card exercise-ref-card--loading">Loading problem...</div>
     } @else if (error()) {
       <div class="exercise-ref-card exercise-ref-card--error">
@@ -84,6 +84,9 @@ export class ExerciseRefBlockComponent implements OnInit {
 
   private readonly problemsStore = inject(ProblemsStore);
 
+  // Ensures the loading branch shows on first paint before ngOnInit fires.
+  protected readonly initializing = signal(true);
+
   // Per-ID derived signals — withComputed cannot accept arguments; components derive locally
   readonly problem = computed(() => this.problemsStore.problems()[this.block.problemId]);
   readonly loading = computed(() => this.problemsStore.loading()[this.block.problemId] ?? false);
@@ -91,5 +94,6 @@ export class ExerciseRefBlockComponent implements OnInit {
 
   ngOnInit(): void {
     this.problemsStore.loadProblem(this.block.problemId);
+    this.initializing.set(false);
   }
 }

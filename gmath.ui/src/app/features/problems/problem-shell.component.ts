@@ -134,6 +134,41 @@ const INITIAL_SUBMISSION: SubmissionState = {
           </div>
         }
 
+        @if (problem()?.hints?.length) {
+          <div class="problem-shell__hints">
+            @if (hintLevel() < problem()!.hints.length) {
+              <button class="problem-shell__hint-btn" (click)="hintLevel.set(hintLevel() + 1)">
+                {{ hintLevel() === 0 ? 'Show hint' : 'Show next hint' }}
+              </button>
+            }
+            @for (hint of problem()!.hints.slice(0, hintLevel()); track hint.level) {
+              <div class="problem-shell__hint">
+                <span class="problem-shell__hint-label">Hint {{ hint.level }}</span>
+                @for (b of hint.blocks; track $index) {
+                  <app-block-renderer [block]="b" />
+                }
+              </div>
+            }
+          </div>
+        }
+
+        @if (submission().status === 'graded' && problem()?.solution?.blocks?.length) {
+          <div class="problem-shell__solution-area">
+            @if (!showSolution()) {
+              <button class="problem-shell__solution-btn" (click)="showSolution.set(true)">
+                Show solution
+              </button>
+            } @else {
+              <div class="problem-shell__solution">
+                <span class="problem-shell__solution-label">Solution</span>
+                @for (b of problem()!.solution.blocks; track $index) {
+                  <app-block-renderer [block]="b" />
+                }
+              </div>
+            }
+          </div>
+        }
+
         @if (submission().status === 'error') {
           <div class="problem-shell__error-area">
             <p class="problem-shell__error">Something went wrong. Please try again.</p>
@@ -263,6 +298,64 @@ const INITIAL_SUBMISSION: SubmissionState = {
         border-radius: 4px;
         background: var(--color-surface-raised);
       }
+
+      .problem-shell__hints {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--color-border);
+      }
+
+      .problem-shell__hint {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-3);
+        background: var(--color-surface-raised);
+        border-radius: 4px;
+        border-left: 3px solid var(--color-primary);
+      }
+
+      .problem-shell__hint-label,
+      .problem-shell__solution-label {
+        font-size: var(--font-size-sm);
+        font-weight: 600;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .problem-shell__hint-btn,
+      .problem-shell__solution-btn {
+        align-self: flex-start;
+        padding: var(--space-2) var(--space-4);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: var(--font-size-base);
+        border: 1px solid var(--color-border);
+        background: var(--color-surface-raised);
+      }
+
+      .problem-shell__solution-area {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--color-border);
+      }
+
+      .problem-shell__solution {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        padding: var(--space-3);
+        background: var(--color-surface-raised);
+        border-radius: 4px;
+        border-left: 3px solid var(--color-text-muted);
+      }
     `,
   ],
 })
@@ -283,6 +376,8 @@ export class ProblemShellComponent implements OnInit, OnDestroy {
 
   readonly currentAnswer = signal<GradeSubmission | null>(null);
   readonly transcriptionEditText = signal('');
+  readonly hintLevel = signal(0);
+  readonly showSolution = signal(false);
 
   /** Arrow function preserves `this` when passed as a callback input to AnswerInputComponent */
   readonly onAnswerChange = (val: GradeSubmission | null): void => {
@@ -347,5 +442,7 @@ export class ProblemShellComponent implements OnInit, OnDestroy {
     this.submissionStore.initSubmission(this.problemId);
     this.currentAnswer.set(null);
     this.transcriptionEditText.set('');
+    this.hintLevel.set(0);
+    this.showSolution.set(false);
   }
 }

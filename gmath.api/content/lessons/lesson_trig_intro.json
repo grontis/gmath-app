@@ -1,0 +1,66 @@
+{
+  "id": "lesson_trig_intro",
+  "schemaVersion": "1.0",
+  "kind": "lesson",
+  "metadata": {
+    "title": "Introduction to Trigonometry",
+    "topic": "trigonometry.intro",
+    "difficulty": 1,
+    "prerequisites": [],
+    "estimatedMinutes": 35,
+    "tags": ["trigonometry", "sine", "cosine", "tangent", "unit-circle", "right-triangle"]
+  },
+  "blocks": [
+    { "type": "prose", "markdown": "**Trigonometry** is the study of the relationships between the angles and sides of triangles. It is foundational to geometry, physics, and engineering." },
+    { "type": "prose", "markdown": "In a **right triangle**, the three sides are named relative to an angle θ: the side **opposite** θ, the side **adjacent** to θ, and the **hypotenuse** (the side opposite the right angle — always the longest side)." },
+    {
+      "type": "image",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/3-4-5_triangle.svg/320px-3-4-5_triangle.svg.png",
+      "alt": "Labeled right triangle showing opposite, adjacent, and hypotenuse sides",
+      "caption": "A right triangle with sides labeled relative to angle θ."
+    },
+    {
+      "type": "callout",
+      "kind": "info",
+      "blocks": [
+        { "type": "prose", "markdown": "**SOH-CAH-TOA** is the classic mnemonic:\n- **S**ine = **O**pposite / **H**ypotenuse\n- **C**osine = **A**djacent / **H**ypotenuse\n- **T**angent = **O**pposite / **A**djacent" }
+      ]
+    },
+    { "type": "math", "latex": "\\sin\\theta = \\frac{\\text{opposite}}{\\text{hypotenuse}}, \\quad \\cos\\theta = \\frac{\\text{adjacent}}{\\text{hypotenuse}}, \\quad \\tan\\theta = \\frac{\\text{opposite}}{\\text{adjacent}}", "display": "block" },
+    { "type": "prose", "markdown": "Certain angles appear so often that their exact values are worth memorising: **30°**, **45°**, and **60°**." },
+    {
+      "type": "example",
+      "title": "Finding sin(30°)",
+      "blocks": [
+        { "type": "prose", "markdown": "In a 30-60-90 triangle with hypotenuse 2, the side opposite 30° has length 1." },
+        { "type": "math", "latex": "\\sin(30°) = \\frac{1}{2} = 0.5", "display": "block" }
+      ]
+    },
+    { "type": "math", "latex": "\\begin{array}{c|ccc} \\theta & 30° & 45° & 60° \\\\ \\hline \\sin\\theta & \\tfrac{1}{2} & \\tfrac{\\sqrt{2}}{2} & \\tfrac{\\sqrt{3}}{2} \\\\ \\cos\\theta & \\tfrac{\\sqrt{3}}{2} & \\tfrac{\\sqrt{2}}{2} & \\tfrac{1}{2} \\\\ \\tan\\theta & \\tfrac{1}{\\sqrt{3}} & 1 & \\sqrt{3} \\end{array}", "display": "block" },
+    {
+      "type": "callout",
+      "kind": "tip",
+      "blocks": [
+        { "type": "prose", "markdown": "The **Pythagorean identity** connects sine and cosine for any angle:" }
+      ]
+    },
+    { "type": "math", "latex": "\\sin^2(x) + \\cos^2(x) = 1", "display": "block" },
+    { "type": "prose", "markdown": "The **unit circle** is a circle of radius 1 centred at the origin. For any angle θ, the point on the unit circle is (cos θ, sin θ). This gives sine and cosine a geometric meaning beyond right triangles." },
+    {
+      "type": "image",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Unit_circle_angles_color.svg/320px-Unit_circle_angles_color.svg.png",
+      "alt": "Unit circle with angles and coordinates labelled",
+      "caption": "The unit circle: every angle maps to a point (cos θ, sin θ)."
+    },
+    { "type": "exerciseRef", "problemId": "prob_trig_mc_sine_def" },
+    { "type": "exerciseRef", "problemId": "prob_trig_mc_cos_def" },
+    { "type": "exerciseRef", "problemId": "prob_trig_mc_tan_def" },
+    { "type": "exerciseRef", "problemId": "prob_trig_num_sin30" },
+    { "type": "exerciseRef", "problemId": "prob_trig_num_cos60" },
+    { "type": "exerciseRef", "problemId": "prob_trig_num_tan45" },
+    { "type": "exerciseRef", "problemId": "prob_trig_num_sin45" },
+    { "type": "exerciseRef", "problemId": "prob_trig_sym_identity" },
+    { "type": "exerciseRef", "problemId": "prob_trig_sym_pythag" },
+    { "type": "exerciseRef", "problemId": "prob_trig_sym_hyp" }
+  ]
+}

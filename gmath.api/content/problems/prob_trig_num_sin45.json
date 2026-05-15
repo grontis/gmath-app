@@ -1,0 +1,22 @@
+{
+  "id": "prob_trig_num_sin45",
+  "schemaVersion": "1.0",
+  "kind": "problem",
+  "metadata": { "topic": "trigonometry.intro", "difficulty": 1, "tags": ["trigonometry", "sine", "special-angles", "numeric"] },
+  "prompt": [
+    { "type": "prose", "markdown": "What is **sin(45°)**? Give your answer to 4 decimal places." }
+  ],
+  "answer": {
+    "type": "numeric",
+    "expected": 0.7071,
+    "tolerance": { "kind": "absolute", "value": 0.005 }
+  },
+  "hints": [
+    { "level": 1, "blocks": [{ "type": "prose", "markdown": "sin(45°) = √2 / 2" }] }
+  ],
+  "solution": {
+    "blocks": [
+      { "type": "math", "latex": "\\sin(45°) = \\frac{\\sqrt{2}}{2} \\approx 0.7071", "display": "block" }
+    ]
+  }
+}

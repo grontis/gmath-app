@@ -22,7 +22,7 @@ import (
 	"github.com/grontis/gmath-api/internal/registry"
 	"github.com/grontis/gmath-api/internal/repo"
 	"github.com/grontis/gmath-api/internal/repo/dynamo"
-	"github.com/grontis/gmath-api/internal/repo/inmem"
+	"github.com/grontis/gmath-api/internal/repo/jsonfile"
 	"github.com/grontis/gmath-api/internal/s3presign"
 	"github.com/grontis/gmath-api/internal/service"
 )
@@ -45,11 +45,16 @@ func main() {
 	)
 
 	if useInMem {
-		slog.Info("USE_INMEM=true: using in-memory repos and stub clients (local dev mode)")
-		contentRepo = inmem.NewMemContentRepo()
+		slog.Info("USE_INMEM=true: loading content from disk, using subprocess grader", "contentDir", cfg.ContentDir, "graderPath", cfg.GraderHandlerPath)
+		jsonFileRepo, err := jsonfile.New(cfg.ContentDir)
+		if err != nil {
+			slog.Error("failed to load content from disk", "dir", cfg.ContentDir, "err", err)
+			os.Exit(1)
+		}
+		contentRepo = jsonFileRepo
 		subsRepo = &memSubmissionsRepo{}
 		progressRepo = &memProgressRepo{store: make(map[string]*domain.Progress)}
-		graderClient = &stubGraderClient{}
+		graderClient = lambdaclient.NewSubprocessGraderClient(cfg.PythonBin, cfg.GraderHandlerPath)
 		enqueuerClient = &stubTranscriberEnqueuer{}
 		s3Presigner = &stubS3Presigner{}
 	} else {
@@ -162,22 +167,6 @@ func main() {
 	if err := http.ListenAndServe(":"+cfg.Port, r); err != nil {
 		slog.Error("server error", "err", err)
 	}
-}
-
-// stubGraderClient is the local dev stub grader.
-// It always returns a "correct" verdict with score 1.0.
-type stubGraderClient struct{}
-
-func (s *stubGraderClient) Grade(_ context.Context, req domain.GradeRequest) (*domain.GradeResult, error) {
-	summary := "stub: always correct (local dev mode)"
-	graderUsed := "stub"
-	return &domain.GradeResult{
-		SubmissionID: req.SubmissionID,
-		Verdict:      "correct",
-		Score:        1.0,
-		Feedback:     &domain.Feedback{Summary: summary},
-		Diagnostics:  &domain.Diagnostics{GraderUsed: graderUsed},
-	}, nil
 }
 
 // stubTranscriberEnqueuer is a no-op TranscriberEnqueuer for local dev.

@@ -15,7 +15,7 @@
     { "type": "prose", "markdown": "In a **right triangle**, the three sides are named relative to an angle θ: the side **opposite** θ, the side **adjacent** to θ, and the **hypotenuse** (the side opposite the right angle — always the longest side)." },
     {
       "type": "image",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/3-4-5_triangle.svg/320px-3-4-5_triangle.svg.png",
+      "url": "/images/triangle-3-4-5.png",
       "alt": "Labeled right triangle showing opposite, adjacent, and hypotenuse sides",
       "caption": "A right triangle with sides labeled relative to angle θ."
     },
@@ -48,7 +48,7 @@
     { "type": "prose", "markdown": "The **unit circle** is a circle of radius 1 centred at the origin. For any angle θ, the point on the unit circle is (cos θ, sin θ). This gives sine and cosine a geometric meaning beyond right triangles." },
     {
       "type": "image",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Unit_circle_angles_color.svg/320px-Unit_circle_angles_color.svg.png",
+      "url": "/images/unit-circle-angles.png",
       "alt": "Unit circle with angles and coordinates labelled",
       "caption": "The unit circle: every angle maps to a point (cos θ, sin θ)."
     },

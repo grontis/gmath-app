@@ -50,7 +50,7 @@ npm install        # first time only
 ng serve
 ```
 
-Open `http://localhost:4200`. The Angular app calls `http://localhost:8080` directly — CORS is already configured on the API. No proxy config needed.
+Open `http://localhost:4200`. The Angular dev server proxies `/api/*` to `http://localhost:8080` (see `gmath.ui/proxy.conf.json`), so the browser only ever talks to port 4200. This also means VS Code Remote SSH only needs to forward 4200 — 8080 stays inside the remote.
 
 ### 3. UI walkthrough
 

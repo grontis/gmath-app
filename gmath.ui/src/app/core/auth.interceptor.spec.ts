@@ -7,7 +7,7 @@ import { AUTH_SERVICE_TOKEN, AuthService, AuthUser } from './auth.service';
 import { environment } from '../../environments/environment';
 
 // Use the dev environment's apiBaseUrl for testing
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 const EXTERNAL_URL = 'https://s3.amazonaws.com/bucket/key?AWSAccessKeyId=xxx';
 
 function makeAuthService(user: AuthUser | null): AuthService {

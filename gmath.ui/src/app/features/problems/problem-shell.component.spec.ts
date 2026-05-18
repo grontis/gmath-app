@@ -17,7 +17,7 @@ import { Block } from '../../shared/models/block.model';
 import { Answer } from '../../shared/models/problem.model';
 import { GradeSubmission } from '../../core/grader.service';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 
 @Component({ selector: 'app-block-renderer', template: '<div class="block-renderer-stub"></div>' })
 class BlockRendererStub {

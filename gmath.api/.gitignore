@@ -6,8 +6,9 @@ bin/
 *.so
 *.dylib
 
-# Build output
+# Build output (top-level binaries from `go build` without -o)
 /gmath-api
+/api
 
 # Test cache and coverage
 *.test

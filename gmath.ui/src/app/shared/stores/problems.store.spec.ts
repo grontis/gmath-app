@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ProblemsStore } from './problems.store';
 import { MOCK_PROBLEMS } from '../mock-data/problems.mock';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 const KNOWN_ID = 'prob_power_rule_01';
 const MOCK_PROBLEM = MOCK_PROBLEMS[KNOWN_ID];
 

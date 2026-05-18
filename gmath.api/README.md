@@ -6,6 +6,19 @@ Built with chi (router), AWS SDK v2 (DynamoDB + Lambda), and an in-memory LRU gr
 
 ---
 
+## Building
+
+Build outputs go in `bin/` (gitignored):
+
+```bash
+go build -o bin/api ./cmd/api/
+./bin/api
+```
+
+`bin/` and stray top-level binaries (`api`, `gmath-api`) are gitignored. Avoid `go build ./cmd/api/` without `-o`, which drops the binary at the package root.
+
+---
+
 ## Running Locally
 
 ### With in-memory repos and stub grader (no AWS required)

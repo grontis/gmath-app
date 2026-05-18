@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, forwardRef, Input } from '@angular/core';
 import { ExampleBlock } from '../../models/block.model';
 import { BlockRendererComponent } from '../block-renderer.component';
 
 @Component({
   selector: 'app-example-block',
-  imports: [BlockRendererComponent],
+  // forwardRef breaks the circular import cycle: example → BlockRenderer → BLOCK_REGISTRY → example
+  imports: [forwardRef(() => BlockRendererComponent)],
   template: `
     <section class="example-block">
       <h3 class="example-block__title">{{ block.title }}</h3>

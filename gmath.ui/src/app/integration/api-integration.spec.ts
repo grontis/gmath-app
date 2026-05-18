@@ -16,7 +16,7 @@ import { AUTH_SERVICE_TOKEN, AuthService, AuthUser } from '../core/auth.service'
 import { LessonsStore } from '../shared/stores/lessons.store';
 import { ProgressStore } from '../shared/stores/progress.store';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 const S3_PUT_URL = 'https://s3.amazonaws.com/gmath-bucket/uploads/img-001.jpg?AWSAccessKeyId=KEY&Signature=SIG&Expires=9999';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────

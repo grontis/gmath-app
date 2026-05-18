@@ -5,7 +5,7 @@ import { signal } from '@angular/core';
 import { HttpTranscriptionService } from './http-transcription.service';
 import { AUTH_SERVICE_TOKEN, AuthService, AuthUser } from './auth.service';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 const PROBLEM_ID = 'prob_power_rule_01';
 const SUBMISSION_ID = 'sub_sse_001';
 const UPLOAD_URL = 'https://s3.amazonaws.com/bucket/key?AWSAccessKeyId=abc&sig=xyz';

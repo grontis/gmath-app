@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ProgressStore, LessonProgress } from './progress.store';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 
 describe('ProgressStore', () => {
   let store: InstanceType<typeof ProgressStore>;

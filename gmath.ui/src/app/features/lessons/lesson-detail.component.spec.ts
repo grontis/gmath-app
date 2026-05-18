@@ -9,7 +9,7 @@ import { BlockRendererComponent } from '../../shared/block-renderer/block-render
 import { MOCK_LESSONS } from '../../shared/mock-data/lessons.mock';
 import { Block } from '../../shared/models/block.model';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 
 // Stub for BlockRendererComponent to avoid full rendering chain in unit tests
 @Component({

@@ -5,7 +5,7 @@ import { HttpGraderService } from './http-grader.service';
 import { GradeSubmission } from './grader.service';
 import { GradeResult } from '../shared/models/grade-result.model';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 const PROBLEM_ID = 'prob_power_rule_01';
 
 const MOCK_GRADE_RESULT: GradeResult = {

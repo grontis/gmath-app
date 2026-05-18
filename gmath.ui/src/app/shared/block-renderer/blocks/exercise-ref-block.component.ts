@@ -1,4 +1,4 @@
-import { Component, computed, inject, Input, OnInit, signal } from '@angular/core';
+import { Component, computed, forwardRef, inject, Input, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ExerciseRefBlock } from '../../models/block.model';
 import { BlockRendererComponent } from '../block-renderer.component';
@@ -10,7 +10,8 @@ import { ProblemsStore } from '../../stores/problems.store';
 
 @Component({
   selector: 'app-exercise-ref-block',
-  imports: [RouterLink, BlockRendererComponent],
+  // forwardRef breaks the circular import cycle: exerciseRef → BlockRenderer → BLOCK_REGISTRY → exerciseRef
+  imports: [RouterLink, forwardRef(() => BlockRendererComponent)],
   template: `
     @if (initializing() || loading()) {
       <div class="exercise-ref-card exercise-ref-card--loading">Loading problem...</div>

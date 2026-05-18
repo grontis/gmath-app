@@ -1,10 +1,11 @@
-import { Component, Input } from '@angular/core';
+import { Component, forwardRef, Input } from '@angular/core';
 import { CalloutBlock } from '../../models/block.model';
 import { BlockRendererComponent } from '../block-renderer.component';
 
 @Component({
   selector: 'app-callout-block',
-  imports: [BlockRendererComponent],
+  // forwardRef breaks the circular import cycle: callout → BlockRenderer → BLOCK_REGISTRY → callout
+  imports: [forwardRef(() => BlockRendererComponent)],
   template: `
     <div [class]="'callout callout-' + block.kind">
       <div class="callout__content">

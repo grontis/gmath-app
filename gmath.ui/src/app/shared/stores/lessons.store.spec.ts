@@ -5,7 +5,7 @@ import { LessonsStore } from './lessons.store';
 import { MOCK_LESSONS } from '../mock-data/lessons.mock';
 import { Lesson } from '../models/lesson.model';
 
-const API_BASE = 'http://localhost:8080';
+const API_BASE = '/api';
 
 describe('LessonsStore', () => {
   let store: InstanceType<typeof LessonsStore>;
